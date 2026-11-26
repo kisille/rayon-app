@@ -1,7 +1,10 @@
 import axios from 'axios';
+import lokalerAdapter from '../local/adapter.js';
 
+// Kein eigener Server mehr: alle /api-Anfragen laufen im Browser (Daten bleiben auf diesem Gerät)
 const api = axios.create({
   baseURL: '/api',
+  adapter: lokalerAdapter,
 });
 
 // Token automatisch mitsenden

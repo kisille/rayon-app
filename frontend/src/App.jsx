@@ -18,6 +18,7 @@ import DienstplanGrid from './pages/DienstplanGrid.jsx';
 import Benutzer from './pages/Benutzer.jsx';
 import AuditLog from './pages/AuditLog.jsx';
 import Jahreskalender from './pages/Jahreskalender.jsx';
+import Datensicherung from './pages/Datensicherung.jsx';
 
 // Auth-Kontext
 export const AuthContext = createContext(null);
@@ -124,6 +125,7 @@ function App() {
             <Route path="dienstplan-import" element={<DienstplanImport />} />
             <Route path="dienstplan-grid" element={<DienstplanGrid />} />
             <Route path="jahreskalender" element={<Jahreskalender />} />
+            <Route path="datensicherung" element={<Datensicherung />} />
             {/* Admin-only Seiten */}
             <Route path="benutzer" element={auth?.benutzer?.rolle === 'admin' ? <Benutzer /> : <Navigate to="/" />} />
             <Route path="audit-log" element={auth?.benutzer?.rolle === 'admin' ? <AuditLog /> : <Navigate to="/" />} />

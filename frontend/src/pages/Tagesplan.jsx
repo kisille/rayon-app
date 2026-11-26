@@ -94,15 +94,24 @@ export default function Tagesplan() {
             <Cog6ToothIcon className="w-4 h-4" />
             Monat einrichten
           </button>
-          <a
-            href={`/api/tagesplan/${monat}/ical`}
-            download={`tagesplan-${monat}.ics`}
+          <button
+            onClick={async () => {
+              const { data } = await api.get(`/tagesplan/${monat}/ical`, { responseType: 'blob' });
+              const url = URL.createObjectURL(data);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `tagesplan-${monat}.ics`;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(() => URL.revokeObjectURL(url), 10000);
+            }}
             className="btn-secondary flex items-center gap-2"
             title="Monatsplan als iCal-Datei herunterladen (Outlook / Google Calendar)"
           >
             <CalendarIcon className="w-4 h-4" />
             iCal Export
-          </a>
+          </button>
           <button
             onClick={() => window.print()}
             className="btn-secondary flex items-center gap-2"

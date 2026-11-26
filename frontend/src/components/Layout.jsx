@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../App.jsx';
 import api from '../utils/api.js';
+import { sicherungText, tageSeitSicherung } from '../utils/sicherung.js';
+import { speicherVerfuegbar } from '../local/sqlite.js';
 import {
   HomeIcon,
   UsersIcon,
@@ -18,6 +20,7 @@ import {
   ShieldCheckIcon,
   ClipboardDocumentListIcon,
   KeyIcon,
+  CircleStackIcon,
 } from '@heroicons/react/24/outline';
 
 const navigation = [
@@ -31,6 +34,7 @@ const navigation = [
   { name: 'Statistik', href: '/statistik', icon: ChartBarIcon },
   { name: 'Dienstplan-Import', href: '/dienstplan-import', icon: ArrowUpTrayIcon },
   { name: 'Dienstplan-Grid', href: '/dienstplan-grid', icon: ArrowUpTrayIcon },
+  { name: 'Datensicherung', href: '/datensicherung', icon: CircleStackIcon },
 ];
 
 const adminNavigation = [
@@ -48,6 +52,14 @@ export default function Layout() {
   const [passwortErfolg, setPasswortErfolg] = useState(false);
   const [passwortLaden, setPasswortLaden] = useState(false);
   const istAdmin = auth?.benutzer?.rolle === 'admin';
+  const [sicherung, setSicherung] = useState({ text: sicherungText(), tage: tageSeitSicherung() });
+
+  useEffect(() => {
+    const aktualisieren = () => setSicherung({ text: sicherungText(), tage: tageSeitSicherung() });
+    window.addEventListener('sicherung-geaendert', aktualisieren);
+    return () => window.removeEventListener('sicherung-geaendert', aktualisieren);
+  }, []);
+  const sicherungUeberfaellig = sicherung.tage === null || sicherung.tage > 7;
 
   const handleLogout = () => {
     logout();
@@ -92,11 +104,11 @@ export default function Layout() {
       {/* Logo */}
       <div className="flex items-center gap-3 px-6 py-5 border-b border-yellow-500">
         <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center font-bold text-yellow-600 text-lg shadow">
-          P
+          R
         </div>
         <div>
-          <div className="font-bold text-white text-sm">Post</div>
-          <div className="text-yellow-200 text-xs">Rayon-Verwaltung</div>
+          <div className="font-bold text-white text-sm">Rayon-Verwaltung</div>
+          <div className="text-yellow-200 text-xs">Vertretungsplaner</div>
         </div>
       </div>
 
@@ -162,6 +174,15 @@ export default function Layout() {
           </div>
         </div>
         <button
+          onClick={() => { setSidebarOpen(false); navigate('/datensicherung'); }}
+          className={`flex items-center gap-2 w-full px-3 py-2 mt-1 rounded-lg text-sm text-left transition-colors ${
+            sicherungUeberfaellig ? 'bg-amber-100 text-amber-900 hover:bg-amber-200' : 'text-yellow-200 hover:text-white hover:bg-yellow-700'
+          }`}
+        >
+          <CircleStackIcon className="w-4 h-4" />
+          Letzte Sicherung: {sicherung.text}
+        </button>
+        <button
           onClick={oeffnePasswortModal}
           className="flex items-center gap-2 w-full px-3 py-2 mt-1 text-yellow-200 hover:text-white hover:bg-yellow-700 rounded-lg text-sm transition-colors"
         >
@@ -216,6 +237,11 @@ export default function Layout() {
 
         {/* Seiten-Inhalt */}
         <main className="flex-1 overflow-y-auto">
+          {!speicherVerfuegbar() && (
+            <div className="bg-red-600 text-white text-sm px-4 py-2 text-center">
+              Achtung: Dieser Browser speichert keine Daten (z. B. privater Modus). Beim Schließen geht alles verloren.
+            </div>
+          )}
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <Outlet />
           </div>

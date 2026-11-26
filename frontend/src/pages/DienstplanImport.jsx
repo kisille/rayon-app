@@ -112,7 +112,7 @@ export default function DienstplanImport() {
           onChange={e => setCsvText(e.target.value)}
           rows={6}
           className="w-full font-mono text-xs border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-yellow-400"
-          placeholder="418649;9050&#10;342962;0010&#10;401363;0040"
+          placeholder="123456;9050&#10;234567;0010&#10;345678;0040"
           autoComplete="new-password"
         />
         <div className="flex gap-3 mt-3">

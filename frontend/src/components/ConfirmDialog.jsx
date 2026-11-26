@@ -6,9 +6,10 @@ const ConfirmContext = createContext(null);
 export function ConfirmProvider({ children }) {
   const [dialog, setDialog] = useState(null); // { message, resolve }
 
-  const confirm = useCallback((message) => {
+  // optionen.bestaetigen: Beschriftung des Bestätigungs-Knopfs (Standard: „Löschen“)
+  const confirm = useCallback((message, optionen = {}) => {
     return new Promise((resolve) => {
-      setDialog({ message, resolve });
+      setDialog({ message, resolve, bestaetigen: optionen.bestaetigen || 'Löschen' });
     });
   }, []);
 
@@ -40,7 +41,7 @@ export function ConfirmProvider({ children }) {
                 className="btn-danger"
                 onClick={() => handleClose(true)}
               >
-                Löschen
+                {dialog.bestaetigen}
               </button>
             </div>
           </div>

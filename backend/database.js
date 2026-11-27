@@ -399,75 +399,79 @@ function seedInitialData() {
     } catch(e) { console.error('Fahrzeug seed Fehler:', kennzeichen, e.message); }
   }
 
-  // Mitarbeiter aus Mitarbeiterliste
+  // Beispiel-Mitarbeiter (erfundene Namen und Personalnummern)
   const mitarbeiterData = [
     // Foto 1
-    ['418649',   'Lesinger Patafta Biserka'],
-    ['342962',   'Stark Claudia'],
-    ['401363',   'Racz Vivien'],
-    ['406328',   'Winkler Bettina'],
-    ['401252',   'Szenyeri Janos'],
-    ['86189',    'Sauerwein Dietmar'],
-    ['339785',   'Dwomoh-Gyamfi Nana'],
-    ['378701',   'Alsalamh Adel'],
-    ['106981',   'Moosbrugger Georg'],
-    ['425017',   'Al Melae Fayes'],
-    ['417902',   'Matrai Klaudia'],
-    ['418207',   'Ünver Kübra'],
-    ['416590',   'Entner Dario'],
-    ['377128',   'Bitschnau Martina'],
-    ['423521',   'Spisiak Martin'],
-    ['369399',   'Ülker Levent'],
-    ['400569',   'Kantor Alex'],
-    ['422591',   'Knobelspieß Kilian'],
-    ['90023882', 'Matrai Kristof Erik'],
-    ['90022756', 'Farha Ahmed'],
-    ['333721',   'Kröpfl Marion'],
-    ['90023826', 'Alkurdi Khaled'],
-    ['338170',   'Hanning Jan'],
-    ['230596',   'Frank-Rauter Isabella'],
-    ['359852',   'Shabani Xhevat'],
-    ['26402',    'Jochum Erwin'],
-    ['141973',   'Rudigier Walter'],
-    ['354319',   'Hansel Nataliya'],
-    ['359778',   'Öztürk Sükran'],
-    ['422015',   'Antonenko Zhanna'],
-    ['422042',   'Omer Amer'],
-    ['419119',   'Alhussain Alohamad Qutada'],
-    ['413946',   'Fischer Maurice'],
-    ['424211',   'Gaßner David'],
-    ['355431',   'Federer Tanja'],
-    ['19364',    'Bischof Reinhold'],
-    ['345439',   'Bertsch Ruth'],
-    ['334291',   'Zeller Fabienne'],
-    ['415106',   'Antonenko Artem'],
-    ['418217',   'Beiter Liam'],
-    ['425480',   'Demir Büsra'],
-    ['425885',   'Yaryna Lytvyn'],
-    ['90033401', 'Marton Abraham'],
-    ['90033227', 'Dominik Balazs'],
-    ['90020590', 'Bucsa Andrei Paul'],
-    ['90023831', 'Al Koosa Ziad'],
+    ['566545',   'Wallner Verena'],
+    ['554006',   'Wimmer Raphael'],
+    ['551171',   'Wallner Jelena'],
+    ['519468',   'Mayer Elif'],
+    ['568161',   'Fritsch Luka'],
+    ['525781',    'Toth Amra'],
+    ['549283',   'Huber Lena'],
+    ['501852',   'Kovac Sandor'],
+    ['513911',   'Graf Hannah'],
+    ['551032',   'Leitner Raphael'],
+    ['509625',   'Kaya Sarah'],
+    ['506733',   'Kaiser Simon'],
+    ['545484',   'Haas Amra'],
+    ['584708',   'Gasser Philipp'],
+    ['546321',   'Kowalski Marie'],
+    ['503380',   'Reiter Ingrid'],
+    ['503353',   'Gruber Petra'],
+    ['566897',   'Kovac Elisabeth'],
+    ['562393', 'Schneider Anna'],
+    ['542960', 'Ebner Stefan'],
+    ['589495',   'Toth Elias'],
+    ['539802', 'Szabo Josef'],
+    ['559000',   'Baumgartner Gerhard'],
+    ['542735',   'Bauer Luka'],
+    ['515908',   'Riedl Melanie'],
+    ['565217',    'Yilmaz Matthias'],
+    ['561155',   'Koller Fabian'],
+    ['574923',   'Horvat Sabine'],
+    ['581081',   'Koller Stefan'],
+    ['522378',   'Kaya Melanie'],
+    ['520170',   'Kowalski Ivana'],
+    ['577497',   'Toth Ivana'],
+    ['568106',   'Gasser Jasmin'],
+    ['527130',   'Fuchs Daniela'],
+    ['556833',   'Wimmer Manuel'],
+    ['581702',    'Graf Daniela'],
+    ['544095',   'Kowalski Tobias'],
+    ['560138',   'Kaya Elena'],
+    ['578409',   'Lorenz Sarah'],
+    ['530582',   'Reiter Markus'],
+    ['588932',   'Kovac Amra'],
+    ['593176',   'Novak Emir'],
+    ['509110', 'Aigner Lukas'],
+    ['571742', 'Schwarz Herbert'],
+    ['552318', 'Leitner Philipp'],
+    ['504476', 'Bauer Elena'],
     // Foto 2
-    ['381792',   'Voicianu Christian-Narcis'],
-    ['417921',   'Yarar Kemal'],
-    ['422486',   'Catal Mehmed'],
-    ['422904',   'Illes Mihaly'],
-    ['383270',   'Walter Wolfgang'],
-    ['424151',   'Alsamara Ghassan'],
-    ['424137',   'Liura Taras'],
-    ['374765',   'Dreznjak Doris'],
-    ['359973',   'Kampl Silke'],
-    ['65071',    'Schäfer Renate'],
-    ['350611',   'Zerlauth Margit'],
-    ['407009',   'Kantor Laszlo'],
-    ['421468',   'Taher Daher Asaad'],
+    ['525623',   'Strasser Jelena'],
+    ['584833',   'Popescu Ivana'],
+    ['522723',   'Jovanovic Lisa'],
+    ['505929',   'Nagy Erzsebet'],
+    ['584964',   'Lechner Mehmet'],
+    ['571403',   'Lechner Erzsebet'],
+    ['506316',   'Wallner Julia'],
+    ['559221',   'Reiter Josef'],
+    ['598921',   'Lehner Florian'],
+    ['583997',    'Haas Emir'],
+    ['524710',   'Auer Kevin'],
+    ['563417',   'Toth Ingrid'],
+    ['593185',   'Petrovic Helga'],
   ];
 
-  for (const [personalnummer, name] of mitarbeiterData) {
-    try {
-      db.prepare('INSERT OR IGNORE INTO mitarbeiter (personalnummer, name) VALUES (?, ?)').run(personalnummer, name);
-    } catch(e) { console.error('Mitarbeiter seed Fehler:', personalnummer, e.message); }
+  // Nur in eine leere Datenbank eintragen – bestehende Mitarbeiterdaten bleiben unberührt
+  const maAnzahl = db.prepare('SELECT COUNT(*) as c FROM mitarbeiter').get();
+  if (Number(maAnzahl.c) === 0) {
+    for (const [personalnummer, name] of mitarbeiterData) {
+      try {
+        db.prepare('INSERT OR IGNORE INTO mitarbeiter (personalnummer, name) VALUES (?, ?)').run(personalnummer, name);
+      } catch(e) { console.error('Mitarbeiter seed Fehler:', personalnummer, e.message); }
+    }
   }
 
   // Monatszuteilungen März 2026 – aus Dienstplan abgelesen
@@ -495,56 +499,56 @@ function seedMonatszuteilungen2026_03() {
   const existing = db.prepare('SELECT COUNT(*) as cnt FROM monatszuteilungen WHERE monat = ?').get(monat);
   if (existing && existing.cnt > 0) return;
 
-  // PNR → Rayon-Nummer (abgelesen aus Dienstplan-Foto März 2026, gerundet auf 10er)
+  // PNR → Rayon-Nummer (Beispieldaten, erfundene Personen)
   const zuteilungen = [
-    ['418649', 9050],   // Lesinger Patafta Biserka
-    ['342962', 10],     // Stark Claudia
-    ['401363', 40],     // Racz Vivien
-    ['86189',  130],    // Sauerwein Dietmar
-    ['339785', 130],    // Dwomoh-Gyamfi Nana
-    ['378701', 150],    // Alsalamh Adel
-    ['106981', 150],    // Moosbrugger Georg
-    ['425017', 90],     // Al Melae Fayes
-    ['417902', 140],    // Matrai Klaudia
-    ['418207', 160],    // Ünver Kübra
-    ['416590', 9190],   // Entner Dario
-    ['377128', 9150],   // Bitschnau Martina
-    ['423521', 100],    // Spisiak Martin
-    ['369399', 40],     // Ülker Levent
-    ['400569', 160],    // Kantor Alex
-    ['422591', 9020],   // Knobelspieß Kilian
-    ['90023882', 9030], // Matrai Kristof Erik
-    ['90022756', 9060], // Farha Ahmed
-    ['333721', 9060],   // Kröpfl Marion
-    ['338170', 9070],   // Hanning Jan
-    ['230596', 9080],   // Frank-Rauter Isabella
-    ['359852', 9100],   // Shabani Xhevat
-    ['26402',  9110],   // Jochum Erwin
-    ['354319', 9160],   // Hansel Nataliya
-    ['422015', 9180],   // Antonenko Zhanna
-    ['422042', 9180],   // Omer Amer
-    ['419119', 9260],   // Alhussain Alohamad Qutada
-    ['413946', 60],     // Fischer Maurice
-    ['424211', 9200],   // Gaßner David
-    ['355431', 9210],   // Federer Tanja
-    ['19364',  9220],   // Bischof Reinhold
-    ['345439', 9230],   // Bertsch Ruth
-    ['334291', 9120],   // Zeller Fabienne
-    ['415106', 9240],   // Antonenko Artem
-    ['418217', 9140],   // Beiter Liam
-    ['425480', 170],    // Demir Büsra
-    ['425885', 20],     // Yaryna Lytvyn
-    ['90033401', 9130], // Marton Abraham
-    ['90020590', 6030], // Bucsa Andrei Paul
+    ['566545', 9050],   // Wallner Verena
+    ['554006', 10],   // Wimmer Raphael
+    ['551171', 40],   // Wallner Jelena
+    ['525781',  130],    // Toth Amra
+    ['549283', 130],   // Huber Lena
+    ['501852', 150],   // Kovac Sandor
+    ['513911', 150],   // Graf Hannah
+    ['551032', 90],   // Leitner Raphael
+    ['509625', 140],   // Kaya Sarah
+    ['506733', 160],   // Kaiser Simon
+    ['545484', 9190],   // Haas Amra
+    ['584708', 9150],   // Gasser Philipp
+    ['546321', 100],   // Kowalski Marie
+    ['503380', 40],   // Reiter Ingrid
+    ['503353', 160],   // Gruber Petra
+    ['566897', 9020],   // Kovac Elisabeth
+    ['562393', 9030],   // Schneider Anna
+    ['542960', 9060],   // Ebner Stefan
+    ['589495', 9060],   // Toth Elias
+    ['559000', 9070],   // Baumgartner Gerhard
+    ['542735', 9080],   // Bauer Luka
+    ['515908', 9100],   // Riedl Melanie
+    ['565217',  9110],   // Yilmaz Matthias
+    ['574923', 9160],   // Horvat Sabine
+    ['522378', 9180],   // Kaya Melanie
+    ['520170', 9180],   // Kowalski Ivana
+    ['577497', 9260],   // Toth Ivana
+    ['568106', 60],   // Gasser Jasmin
+    ['527130', 9200],   // Fuchs Daniela
+    ['556833', 9210],   // Wimmer Manuel
+    ['581702',  9220],   // Graf Daniela
+    ['544095', 9230],   // Kowalski Tobias
+    ['560138', 9120],   // Kaya Elena
+    ['578409', 9240],   // Lorenz Sarah
+    ['530582', 9140],   // Reiter Markus
+    ['588932', 170],   // Kovac Amra
+    ['593176', 20],   // Novak Emir
+    ['509110', 9130],   // Aigner Lukas
+    ['552318', 6030],   // Leitner Philipp
     // Seite 2 (Team 6700T02)
-    ['381792', 6080],   // Voicianu Christian-Narcis
-    ['417921', 6010],   // Yarar Kemal
-    ['422486', 6060],   // Catal Mehmed
-    ['422904', 6010],   // Illes Mihaly
-    ['424137', 6050],   // Liura Taras
-    ['359973', 6220],   // Kampf Silke
-    ['407009', 6210],   // Kantor Laszlo
-    ['421468', 6210],   // Taher Daher Asaad
+    ['525623', 6080],   // Strasser Jelena
+    ['584833', 6010],   // Popescu Ivana
+    ['522723', 6060],   // Jovanovic Lisa
+    ['505929', 6010],   // Nagy Erzsebet
+    ['506316', 6050],   // Wallner Julia
+    ['598921', 6220],   // Lehner Florian
+    ['563417', 6210],   // Toth Ingrid
+    ['593185', 6210],   // Petrovic Helga
   ];
 
   const insertZuteilung = db.prepare(`

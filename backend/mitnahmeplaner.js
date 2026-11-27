@@ -149,8 +149,9 @@ function berechneMitnahmeplan(ausfälle, datum, monat, db) {
 
     if (art === 'vollmitnahme') {
       // Bei Vollmitnahme: eigener Rayon des Kandidaten wird unbesetzt
+      // (Springer ohne eigenen Rayon hinterlassen keine Lücke)
       vollzugeteilt.add(kandidat.id);
-      eintrag.eigener_rayon_unbesetzt = true;
+      if (kandidat.aktuellerRayon) eintrag.eigener_rayon_unbesetzt = true;
     }
 
     ergebnis.push(eintrag);
